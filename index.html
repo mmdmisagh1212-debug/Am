@@ -1,1 +1,689 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WireGuard4582 | Premium Panel</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <style>
+    :root {
+      --bg-grad: radial-gradient(circle at top right, #1e1b4b, #090d16 55%, #05070c);
+      --glass: rgba(17, 25, 40, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --accent: #6366f1;
+      --accent-2: #06b6d4;
+      --accent-glow: rgba(99, 102, 241, 0.4);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --input-bg: rgba(9, 13, 22, 0.75);
+      --ok: #10b981;
+    }
 
+    [data-theme="cyber"] {
+      --bg-grad: radial-gradient(circle at top right, #064e3b, #04130f 55%, #020806);
+      --accent: #10b981;
+      --accent-2: #22d3ee;
+      --accent-glow: rgba(16, 185, 129, 0.4);
+    }
+
+    [data-theme="royal"] {
+      --bg-grad: radial-gradient(circle at top right, #4c1d95, #0f071c 55%, #07030e);
+      --accent: #a855f7;
+      --accent-2: #ec4899;
+      --accent-glow: rgba(168, 85, 247, 0.4);
+    }
+
+    [data-theme="sunset"] {
+      --bg-grad: radial-gradient(circle at top right, #7f1d1d, #160909 55%, #0a0404);
+      --accent: #f43f5e;
+      --accent-2: #f59e0b;
+      --accent-glow: rgba(244, 63, 94, 0.4);
+    }
+
+    [data-theme="gold"] {
+      --bg-grad: radial-gradient(circle at top right, #78350f, #140f07 55%, #090703);
+      --accent: #f59e0b;
+      --accent-2: #fde047;
+      --accent-glow: rgba(245, 158, 11, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: var(--bg-grad);
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px 14px 40px;
+      transition: all 0.35s ease;
+    }
+
+    .app {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    /* هدر شیشه‌ای پریمیوم */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px var(--accent-glow);
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .logo-text h1 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #fff, var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.4px;
+    }
+
+    .logo-text span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .theme-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.3);
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--glass-border);
+    }
+
+    .pill {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .pill:hover { transform: scale(1.2); }
+
+    /* کارت اصلی */
+    .panel {
+      background: var(--glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    /* انتخابگر سرورها */
+    .srv-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .srv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .srv-chip {
+      position: relative;
+      padding: 12px 10px;
+      border-radius: 14px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.2s ease;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .srv-chip.active {
+      border-color: var(--accent-2);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(6, 182, 212, 0.16));
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+
+    .srv-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--muted);
+      transition: background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .srv-chip.active .srv-dot {
+      background: var(--accent-2);
+      box-shadow: 0 0 8px var(--accent-2);
+    }
+
+    /* دکمه‌ها */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 8px 20px var(--accent-glow);
+      transition: transform 0.15s, opacity 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn:active { transform: scale(0.96); }
+    .btn-block { width: 100%; padding: 14px; font-size: 1rem; }
+
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 0.8rem;
+      border-radius: 10px;
+      box-shadow: none;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--glass-border);
+      color: var(--text);
+      box-shadow: none;
+    }
+
+    .btn-ok {
+      background: linear-gradient(135deg, #059669, #10b981);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.3);
+    }
+
+    /* باکس لینک ساب */
+    .sub-card {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 18px;
+    }
+
+    .sub-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--glass-border);
+      background: var(--input-bg);
+      color: var(--accent-2);
+      direction: ltr;
+      font-size: 0.8rem;
+      margin: 10px 0;
+    }
+
+    /* کارت خروجی هر سرور */
+    .cfg-card {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .cfg-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .ip-badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid var(--accent-2);
+      color: var(--accent-2);
+      direction: ltr;
+    }
+
+    pre.code-box {
+      background: #060911;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      direction: ltr;
+      text-align: left;
+      font-family: monospace;
+      font-size: 0.78rem;
+      line-height: 1.5;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre;
+      margin-bottom: 12px;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* آمار صفحه ساب */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-tile {
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-tile small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-tile strong {
+      font-size: 1.05rem;
+      color: var(--accent-2);
+    }
+
+    /* مودال QR */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+
+    .modal-bg.open { display: flex; }
+
+    .modal-box {
+      background: #111827;
+      border: 1px solid var(--glass-border);
+      border-radius: 22px;
+      padding: 22px;
+      width: 100%;
+      max-width: 330px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .qr-area {
+      background: #ffffff;
+      padding: 14px;
+      border-radius: 16px;
+      display: inline-block;
+      margin: 14px 0;
+    }
+
+    .hidden { display: none !important; }
+
+    #toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ok);
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 2000;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+    #toast.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="logo-wrap">
+        <div class="logo-icon">WG</div>
+        <div class="logo-text">
+          <h1>WireGuard4582</h1>
+          <span id="subHeaderLabel">پنل پریمیوم ساخت کانفیگ و لینک اشتراک</span>
+        </div>
+      </div>
+
+      <div class="theme-pills" title="انتخاب تم رنگی">
+        <button type="button" class="pill" style="background:linear-gradient(135deg,#6366f1,#06b6d4)" data-theme-btn="default" aria-label="تم اقیانوسی"></button>
+        <button type="button" class="pill" style="background:linear-gradient(135deg,#10b981,#22d3ee)" data-theme-btn="cyber" aria-label="تم سایبری"></button>
+        <button type="button" class="pill" style="background:linear-gradient(135deg,#a855f7,#ec4899)" data-theme-btn="royal" aria-label="تم بنفش رویال"></button>
+        <button type="button" class="pill" style="background:linear-gradient(135deg,#f43f5e,#f59e0b)" data-theme-btn="sunset" aria-label="تم غروب"></button>
+        <button type="button" class="pill" style="background:linear-gradient(135deg,#f59e0b,#fde047)" data-theme-btn="gold" aria-label="تم طلایی"></button>
+      </div>
+    </header>
+
+    <!-- نمای ادمین -->
+    <main id="adminView">
+      <section class="panel">
+        <div class="panel-title">
+          <span>تنظیمات اشتراک جدید</span>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="inpUser">نام کاربر</label>
+            <input type="text" id="inpUser" value="WireGuard4582" placeholder="مثلاً: ali_gaming" />
+          </div>
+          <div class="field">
+            <label for="inpVol">حجم (گیگابایت)</label>
+            <input type="number" id="inpVol" value="100" min="1" />
+          </div>
+          <div class="field">
+            <label for="inpDays">مدت زمان (روز)</label>
+            <input type="number" id="inpDays" value="60" min="1" />
+          </div>
+          <div class="field">
+            <label for="inpCount">تعداد کاربر</label>
+            <input type="number" id="inpCount" value="1" min="1" max="1000" />
+          </div>
+        </div>
+
+        <div class="srv-bar">
+          <span style="font-size:0.85rem; color:var(--muted); font-weight:600;">انتخاب سرورها (یکی، چندتا یا همه):</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn btn-sm btn-glass" id="btnSelectAll">انتخاب همه</button>
+            <button type="button" class="btn btn-sm btn-glass" id="btnClearAll">لغو همه</button>
+          </div>
+        </div>
+
+        <div class="srv-grid" id="srvContainer"></div>
+
+        <button type="button" class="btn btn-block" id="btnGenerate">ساخت کانفیگ و لینک ساب</button>
+      </section>
+
+      <section class="panel hidden" id="resultPanel">
+        <div class="panel-title">
+          <span>خروجی آماده تحویل</span>
+        </div>
+
+        <div class="sub-card">
+          <div style="font-size:0.84rem; color:var(--muted); font-weight:600;">لینک ساب اختصاصی (قابل باز شدن در هر مرورگر):</div>
+          <input type="text" id="subUrlField" class="sub-input" readonly />
+          <div class="actions-row">
+            <button type="button" class="btn btn-sm btn-ok" id="btnCopySub">کپی لینک ساب</button>
+            <button type="button" class="btn btn-sm btn-glass" id="btnOpenSub">مشاهده صفحه ساب</button>
+          </div>
+        </div>
+
+        <div id="adminCards"></div>
+      </section>
+    </main>
+
+    <!-- نمای صفحه ساب -->
+    <main id="subView" class="hidden">
+      <section class="panel">
+        <div class="panel-title">
+          <span>اشتراک کاربر: <strong id="viewUser" style="color:var(--accent-2)"></strong></span>
+          <button type="button" class="btn btn-sm btn-glass" id="btnBackAdmin">بازگشت به پنل</button>
+        </div>
+
+        <div class="stats-row">
+          <div class="stat-tile">
+            <small>حجم باقی‌مانده</small>
+            <strong id="viewVol">-</strong>
+          </div>
+          <div class="stat-tile">
+            <small>روزهای مانده</small>
+            <strong id="viewDays">-</strong>
+          </div>
+          <div class="stat-tile">
+            <small>آی‌پی اختصاصی</small>
+            <strong id="viewIp">-</strong>
+          </div>
+          <div class="stat-tile">
+            <small>تعداد کاربر</small>
+            <strong id="viewCount">-</strong>
+          </div>
+        </div>
+
+        <div class="srv-bar">
+          <span style="font-size:0.86rem; color:var(--muted); font-weight:600;">سرورهای فعال این اشتراک:</span>
+          <button type="button" class="btn btn-sm btn-ok" id="btnDownloadAll">دانلود همه سرورها</button>
+        </div>
+
+        <div id="subCards"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- مودال QR Code -->
+  <div class="modal-bg" id="qrModal">
+    <div class="modal-box">
+      <h3 id="qrLabel" style="font-size:1rem;">QR Code</h3>
+      <div class="qr-area" id="qrBox"></div>
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:14px;">در اپلیکیشن WireGuard گزینه Scan from QR code را بزنید</p>
+      <button type="button" class="btn btn-block btn-glass" id="btnCloseQr">بستن</button>
+    </div>
+  </div>
+
+  <div id="toast">انجام شد!</div>
+
+  <script>
+    (function () {
+      const SERVERS = [
+        { id: "ir", name: "ایران _ تانل", endpoint: "185.143.233.10:51820" },
+        { id: "tr", name: "ترکیه _ تانل", endpoint: "91.151.90.45:51820" },
+        { id: "de", name: "آلمان _ تانل", endpoint: "138.201.150.22:51820" },
+        { id: "nl", name: "هلند _ تانل", endpoint: "45.83.220.14:51820" },
+        { id: "fr", name: "فرانسه _ تانل", endpoint: "51.75.142.88:51820" },
+        { id: "ae", name: "امارات _ تانل", endpoint: "194.15.112.70:51820" },
+        { id: "uk", name: "انگلیس _ تانل", endpoint: "185.199.108.153:51820" },
+        { id: "fi", name: "فنلاند _ تانل", endpoint: "95.216.120.33:51820" }
+      ];
+
+      let selectedIds = new Set(["ir", "tr"]);
+      let activeSubPayload = null;
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2000);
+      }
+
+      // تغییر تم بدون خطای حافظه
+      function applyTheme(t) {
+        if (t === "default") {
+          document.documentElement.removeAttribute("data-theme");
+        } else {
+          document.documentElement.setAttribute("data-theme", t);
+        }
+        try { localStorage.setItem("wg4582_premium_theme", t); } catch (e) {}
+      }
+
+      try {
+        const savedTheme = localStorage.getItem("wg4582_premium_theme");
+        if (savedTheme) applyTheme(savedTheme);
+      } catch (e) {}
+
+      document.querySelectorAll("[data-theme-btn]").forEach(btn => {
+        btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-theme-btn")));
+      });
+
+      // تولید کلید ۴۴ کاراکتری معتبر WireGuard
+      function genKey() {
+        const arr = new Uint8Array(32);
+        crypto.getRandomValues(arr);
+        arr[0] &= 248;
+        arr[31] = (arr[31] & 127) | 64;
+        let s = "";
+        for (let i = 0; i < arr.length; i++) s += String.fromCharCode(arr[i]);
+        return btoa(s);
+      }
+
+      function makeConf(priv, pub, ip, ep) {
+        return `[Interface]
+PrivateKey = ${priv}
+Address = 10.66.66.${ip}/32
+DNS = 1.1.1.1, 8.8.8.8
+MTU = 1280
+
+[Peer]
+PublicKey = ${pub}
+AllowedIPs = 0.0.0.0/0, ::/0
+Endpoint = ${ep}
+PersistentKeepalive = 15`;
+      }
+
+      function encodeSub(obj) {
+        const bytes = new TextEncoder().encode(JSON.stringify(obj));
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      }
+
+      function decodeSub(str) {
+        let b64 = str.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      }
+
+      function copyStr(txt, msg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => toast(msg)).catch(() => fallbackCopy(txt, msg));
+        } else {
+          fallbackCopy(txt, msg);
+        }
+      }
+
+      function fallbackCopy(txt, msg) {
+        const ta = document.createElement("textarea");
+        ta.value = txt;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        try { document.execCommand("copy"); toast(msg); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function downloadFile(name, content) {
+        const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 500);
+      }
+
+      function showQr(title, text) {
+        const box = document.g
